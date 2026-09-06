@@ -122,6 +122,14 @@ export default function Header() {
                 </button>
                 <Link to="/contact" className="text-black-700 hover:text-blue-600 font-medium transition-colors">{t.nav.contact}</Link>
                 <a href="#News" className="text-black-700 hover:text-blue-600 font-medium transition-colors">{t.nav.news}</a>
+                <a
+                  href="https://bbst.ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2 rounded-full bg-[#013220] text-white text-sm font-semibold hover:bg-[#024a2f] transition-colors"
+                >
+                  Tech
+                </a>
               </nav>
 
               <div className="flex items-center gap-1">
