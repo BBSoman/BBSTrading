@@ -24,7 +24,7 @@ export default function Layout({ children }: LayoutProps) {
           <div className="grid md:grid-cols-4 gap-8 mb-8">
             <div>
               <div className="flex items-center space-x-2 mb-4">
-                <img src='/BBST_Green.png' alt="BBS Logo" className="h-70 w-44 object-contain" />
+                <img src="/BBST_Green.png?v=2" alt="Bright Business Services and Trading" width={1328} height={250} className="w-60 h-auto bg-white rounded-lg p-3" />
               </div>
               <p className="text-slate-400">
                 {t.footer.tagline}

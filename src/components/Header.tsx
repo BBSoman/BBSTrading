@@ -67,7 +67,7 @@ export default function Header() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <Link to="/" className="flex items-center space-x-3">
-              <img src='/BBST_Green.png' alt="BBS Logo" className="h-20 w-auto object-contain" />
+              <img src="/BBST_Green.png?v=2" alt="Bright Business Services and Trading" width={1328} height={250} className="h-11 md:h-9 lg:h-14 w-auto object-contain" />
               <div></div>
             </Link>
             <div className="hidden md:flex items-center gap-6">
