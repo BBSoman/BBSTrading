@@ -203,11 +203,11 @@ export const productSEO: Record<string, SEOMeta> = {
     canonical: `${BASE_URL}/categories/metals-metallic-ores/gold`,
     keywords: 'gold supplier Oman, gold ingots supplier, gold bars trading, gold ore export',
   },
-  'metals-metallic-ores/zinc': {
+  'industrial-minerals-construction-materials/zinc': {
     title: 'Zinc Supplier | SHG 99.995% Ingots, Refined & Concentrate | BBST Oman',
     description:
       'Zinc concentrate (45–60% Zn), refined zinc (SHG 99.995%), and zinc ingots. LME-compliant grades. HS Code 2608/7901. BBST +968 92882417.',
-    canonical: `${BASE_URL}/categories/metals-metallic-ores/zinc`,
+    canonical: `${BASE_URL}/categories/industrial-minerals-construction-materials/zinc`,
     keywords: 'zinc supplier Oman, SHG zinc ingots, zinc concentrate, zinc trading Dubai, LME zinc',
   },
   'metals-metallic-ores/aluminum-ingots': {

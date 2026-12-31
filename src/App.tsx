@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
+import PageMeta from './components/PageMeta';
 import HomePage from './pages/HomePage';
 import ProductsPage from './pages/ProductsPage';
 import CategoryDetailPage from './pages/CategoryDetailPage';
@@ -12,6 +13,7 @@ function App() {
   return (
     <LanguageProvider>
       <Router>
+        <PageMeta />
         <Routes>
           {/* Home & Contact */}
           <Route path="/" element={<HomePage />} />
