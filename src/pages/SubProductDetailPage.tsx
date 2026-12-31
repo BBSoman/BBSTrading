@@ -54,11 +54,11 @@ export default function SubProductDetailPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           <nav className="flex items-center gap-2 text-sm text-slate-500 mb-6 flex-wrap">
-            <Link to="/products" className="hover:text-blue-600 transition-colors">{t.nav.products}</Link>
+            <Link to="/products" className="hover:text-green-700 transition-colors">{t.nav.products}</Link>
             <ChevronRight className="w-4 h-4 flex-shrink-0" />
-            <Link to={`/products/${category.slug}`} className="hover:text-blue-600 transition-colors">{t.categoryNames[category.slug] || category.name}</Link>
+            <Link to={`/products/${category.slug}`} className="hover:text-green-700 transition-colors">{t.categoryNames[category.slug] || category.name}</Link>
             <ChevronRight className="w-4 h-4 flex-shrink-0" />
-            <Link to={`/products/${category.slug}/${product.slug}`} className="hover:text-blue-600 transition-colors">{product.name}</Link>
+            <Link to={`/products/${category.slug}/${product.slug}`} className="hover:text-green-700 transition-colors">{product.name}</Link>
             <ChevronRight className="w-4 h-4 flex-shrink-0" />
             <span className="text-slate-800 font-medium">{subProduct.name}</span>
           </nav>
@@ -69,7 +69,7 @@ export default function SubProductDetailPage() {
               <div className="bg-white rounded-xl shadow-lg p-6 sticky top-24">
                 <Link
                   to={`/products/${category.slug}/${product.slug}`}
-                  className="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition-colors mb-5"
+                  className="flex items-center gap-2 text-sm text-slate-500 hover:text-green-700 transition-colors mb-5"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   {t.products.backTo} {product.name}

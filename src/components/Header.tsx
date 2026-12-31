@@ -1,27 +1,34 @@
-import { Search, X, ChevronDown, Globe } from 'lucide-react';
+import { Search, X, ChevronDown, Menu } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { categoryData } from '../data/productData';
-import { LANGUAGES } from '../data/translations';
 import { useLanguage } from '../context/LanguageContext';
 import AboutModal from './AboutModal';
 
 export default function Header() {
-  const { t, language, setLanguage } = useLanguage();
+  const { t } = useLanguage();
   const navigate = useNavigate();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [aboutOpen, setAboutOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
-  const [langOpen, setLangOpen] = useState(false);
-  const langRef = useRef<HTMLDivElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
 
-  // Close search on Escape key
+  const closeMobileMenu = () => {
+    setMobileOpen(false);
+    setMobileProductsOpen(false);
+    setSearchQuery('');
+  };
+
+  // Close search and mobile menu on Escape key
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSearchOpen(false);
         setSearchQuery('');
+        setMobileOpen(false);
+        setMobileProductsOpen(false);
       }
     };
     window.addEventListener('keydown', handleEsc);
@@ -40,24 +47,12 @@ export default function Header() {
     return () => { document.body.style.overflow = ''; };
   }, [aboutOpen]);
 
-  useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
-      if (langRef.current && !langRef.current.contains(e.target as Node)) {
-        setLangOpen(false);
-      }
-    }
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
-  const currentLang = LANGUAGES.find((l) => l.code === language)!;
-
   const handleSearch = () => {
     if (!searchQuery.trim()) return;
     // Navigate to products page with search query parameter
     navigate(`/products?search=${encodeURIComponent(searchQuery)}`);
     setSearchOpen(false);
-    setSearchQuery('');
+    closeMobileMenu();
   };
 
   const handleSearchKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -68,7 +63,7 @@ export default function Header() {
 
   return (
     <>
-      <header className="backdrop-blur-lg border-b border-white/10 transition-all duration-200">
+      <header className="relative backdrop-blur-lg border-b border-white/10 transition-all duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             <Link to="/" className="flex items-center space-x-3">
@@ -77,7 +72,7 @@ export default function Header() {
             </Link>
             <div className="hidden md:flex items-center gap-6">
               <nav className="flex items-center space-x-8">
-                <Link to="/" className="text-black-700 hover:text-blue-600 font-medium transition-colors">{t.nav.home}</Link>
+                <Link to="/" className="text-black-700 hover:text-green-700 font-medium transition-colors">{t.nav.home}</Link>
                 <div
                   className="relative"
                   onMouseEnter={() => setProductsOpen(true)}
@@ -85,7 +80,7 @@ export default function Header() {
                 >
                   <Link
                     to="/products"
-                    className="flex items-center gap-1 text-black-700 hover:text-blue-600 font-medium transition-colors"
+                    className="flex items-center gap-1 text-black-700 hover:text-green-700 font-medium transition-colors"
                   >
                     {t.nav.products}
                     <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${productsOpen ? 'rotate-180' : ''}`} />
@@ -116,12 +111,11 @@ export default function Header() {
                 </div>
                 <button
                   onClick={() => setAboutOpen(true)}
-                  className="text-black-700 hover:text-blue-600 font-medium transition-colors"
+                  className="text-black-700 hover:text-green-700 font-medium transition-colors"
                 >
                   {t.nav.about}
                 </button>
-                <Link to="/contact" className="text-black-700 hover:text-blue-600 font-medium transition-colors">{t.nav.contact}</Link>
-                <a href="#News" className="text-black-700 hover:text-blue-600 font-medium transition-colors">{t.nav.news}</a>
+                <Link to="/contact" className="text-black-700 hover:text-green-700 font-medium transition-colors">{t.nav.contact}</Link>
                 <a
                   href="https://bbst.ai"
                   target="_blank"
@@ -148,7 +142,7 @@ export default function Header() {
                     <div className="flex items-center gap-1">
                       <button 
                         onClick={handleSearch} 
-                        className="text-blue-600 hover:text-blue-700 transition-colors"
+                        className="text-blue-600 hover:text-green-700 transition-colors"
                         title="Search"
                       >
                         <Search className="w-4 h-4" />
@@ -165,45 +159,102 @@ export default function Header() {
                 ) : (
                   <button
                     onClick={() => setSearchOpen(true)}
-                    className="p-2 rounded-full text-black-600 hover:text-blue-600 hover:bg-blue-50 transition-colors"
+                    className="p-2 rounded-full text-black-600 hover:text-green-700 hover:bg-green-50 transition-colors"
                   >
                     <Search className="w-5 h-5" />
                   </button>
                 )}
-
-                <div ref={langRef} className="relative">
-                  <button
-                    onClick={() => setLangOpen((v) => !v)}
-                    className="flex items-center gap-1.5 px-3 py-2 rounded-full text-slate-700 hover:text-blue-600 hover:bg-blue-50 transition-colors text-sm font-medium"
-                  >
-                    <Globe className="w-4 h-4 flex-shrink-0" />
-                    <span>{currentLang.nativeLabel}</span>
-                    <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${langOpen ? 'rotate-180' : ''}`} />
-                  </button>
-
-                  {langOpen && (
-                    <div className="absolute right-0 top-full mt-2 w-40 bg-white rounded-xl shadow-xl border border-slate-100 overflow-hidden z-50">
-                      {LANGUAGES.map((lang) => (
-                        <button
-                          key={lang.code}
-                          onClick={() => { setLanguage(lang.code); setLangOpen(false); }}
-                          className={`w-full flex items-center justify-between px-4 py-3 text-sm transition-colors ${
-                            language === lang.code
-                              ? 'bg-[#013220] text-white font-semibold'
-                              : 'text-slate-700 hover:bg-slate-50'
-                          }`}
-                        >
-                          <span>{lang.label}</span>
-                          <span className={`font-medium ${language === lang.code ? 'text-white/80' : 'text-slate-400'}`}>{lang.nativeLabel}</span>
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </div>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => (mobileOpen ? closeMobileMenu() : setMobileOpen(true))}
+              className="md:hidden p-2.5 -mr-2.5 rounded-full text-slate-800 hover:text-green-700 hover:bg-green-50 transition-colors"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-menu"
+            >
+              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
           </div>
         </div>
+
+        {mobileOpen && (
+          <div
+            id="mobile-menu"
+            className="md:hidden absolute inset-x-0 top-full bg-white border-t border-slate-100 shadow-xl max-h-[calc(100dvh-7.5rem)] overflow-y-auto overscroll-contain"
+          >
+            <div className="px-4 py-4">
+              <form
+                role="search"
+                onSubmit={(e) => { e.preventDefault(); handleSearch(); }}
+                className="flex items-center bg-slate-100 rounded-full pl-4 pr-1 mb-3"
+              >
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={t.search.placeholder}
+                  aria-label="Search products"
+                  className="bg-transparent text-base text-slate-800 placeholder-slate-500 outline-none w-full min-w-0 py-2.5"
+                />
+                <button type="submit" aria-label="Search" className="p-3 text-slate-600 hover:text-green-700 transition-colors">
+                  <Search className="w-5 h-5" />
+                </button>
+              </form>
+
+              <nav aria-label="Mobile">
+                <Link to="/" onClick={closeMobileMenu} className="block w-full text-left px-3 py-3 rounded-lg text-slate-800 font-medium hover:text-green-700 hover:bg-green-50 transition-colors">{t.nav.home}</Link>
+
+                <div className="flex items-center">
+                  <Link to="/products" onClick={closeMobileMenu} className="block w-full text-left px-3 py-3 rounded-lg text-slate-800 font-medium hover:text-green-700 hover:bg-green-50 transition-colors">{t.nav.products}</Link>
+                  <button
+                    type="button"
+                    onClick={() => setMobileProductsOpen((v) => !v)}
+                    className="p-3 rounded-lg text-slate-600 hover:text-green-700 hover:bg-green-50 transition-colors"
+                    aria-label={mobileProductsOpen ? 'Hide product categories' : 'Show product categories'}
+                    aria-expanded={mobileProductsOpen}
+                  >
+                    <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${mobileProductsOpen ? 'rotate-180' : ''}`} />
+                  </button>
+                </div>
+                {mobileProductsOpen && (
+                  <div className="ml-3 pl-2 border-l-2 border-green-100">
+                    {categoryData.map((cat) => (
+                      <Link
+                        key={cat.slug}
+                        to={`/products/${cat.slug}`}
+                        onClick={closeMobileMenu}
+                        className="block px-3 py-3 rounded-lg text-sm text-slate-700 hover:text-green-700 hover:bg-green-50 transition-colors"
+                      >
+                        {t.categoryNames[cat.slug] || cat.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => { closeMobileMenu(); setAboutOpen(true); }}
+                  className="block w-full text-left px-3 py-3 rounded-lg text-slate-800 font-medium hover:text-green-700 hover:bg-green-50 transition-colors"
+                >
+                  {t.nav.about}
+                </button>
+                <Link to="/contact" onClick={closeMobileMenu} className="block w-full text-left px-3 py-3 rounded-lg text-slate-800 font-medium hover:text-green-700 hover:bg-green-50 transition-colors">{t.nav.contact}</Link>
+                <a
+                  href="https://bbst.ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMobileMenu}
+                  className="block mt-3 px-4 py-3 rounded-full bg-[#013220] text-white text-center font-semibold hover:bg-[#024a2f] transition-colors"
+                >
+                  Tech
+                </a>
+              </nav>
+            </div>
+          </div>
+        )}
       </header>
       <AboutModal open={aboutOpen} onClose={() => setAboutOpen(false)} />
     </>

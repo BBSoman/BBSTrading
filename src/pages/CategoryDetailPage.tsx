@@ -49,7 +49,7 @@ export default function CategoryDetailPage() {
 
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-slate-500 mb-6">
-            <Link to="/products" className="hover:text-blue-600 transition-colors">{t.nav.products}</Link>
+            <Link to="/products" className="hover:text-green-700 transition-colors">{t.nav.products}</Link>
             <ChevronRight className="w-4 h-4" />
             <span className="text-slate-800 font-medium">{t.categoryNames[category.slug] || category.name}</span>
           </nav>
@@ -73,7 +73,7 @@ export default function CategoryDetailPage() {
                           }}
                           className={`flex items-center w-full text-left px-4 py-3 rounded-lg transition-colors ${
                             isActive
-                              ? 'bg-blue-50 text-blue-700'
+                              ? 'bg-green-50 text-green-700'
                               : 'hover:bg-slate-100 text-slate-700'
                           }`}
                         >
@@ -82,7 +82,7 @@ export default function CategoryDetailPage() {
                           ) : (
                             <ChevronRight className="w-4 h-4 mr-2 flex-shrink-0" />
                           )}
-                          <span className={`font-medium text-sm ${isActive ? 'text-blue-700' : ''}`}>
+                          <span className={`font-medium text-sm ${isActive ? 'text-green-700' : ''}`}>
                             {t.categoryNames[cat.slug] || cat.name}
                           </span>
                         </button>
@@ -94,7 +94,7 @@ export default function CategoryDetailPage() {
                                 <Link
                                   key={product.name}
                                   to={`/products/${cat.slug}/${product.slug}`}
-                                  className="block px-3 py-1.5 text-sm text-blue-600 hover:text-blue-800 hover:bg-blue-50 rounded-md transition-colors"
+                                  className="block px-3 py-1.5 text-sm text-green-700 hover:text-green-900 hover:bg-green-50 rounded-md transition-colors"
                                 >
                                   • {product.name}
                                 </Link>
@@ -157,7 +157,7 @@ export default function CategoryDetailPage() {
                       <div className="flex-1 p-6 flex flex-col justify-between">
                         <div>
                           <div className="flex items-start justify-between mb-3">
-                            <h2 className={`text-xl font-bold text-slate-900 ${hasDetailPage ? 'group-hover:text-blue-700 transition-colors' : ''}`}>
+                            <h2 className={`text-xl font-bold text-slate-900 ${hasDetailPage ? 'group-hover:text-green-700 transition-colors' : ''}`}>
                               {product.name}
                             </h2>
                             {product.hsCode ? (
@@ -191,7 +191,7 @@ export default function CategoryDetailPage() {
 
                         {hasDetailPage && (
                           <div className="mt-5 pt-4 border-t border-slate-100">
-                            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 group-hover:text-blue-800 transition-colors">
+                            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-green-700 group-hover:text-green-900 transition-colors">
                               {t.products.viewSpecs}
                               <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </span>

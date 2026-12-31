@@ -51,9 +51,9 @@ export default function ProductDetailPage() {
 
           {/* Breadcrumb */}
           <nav className="flex items-center gap-2 text-sm text-slate-500 mb-6 flex-wrap">
-            <Link to="/products" className="hover:text-blue-600 transition-colors">{t.nav.products}</Link>
+            <Link to="/products" className="hover:text-green-700 transition-colors">{t.nav.products}</Link>
             <ChevronRight className="w-4 h-4 flex-shrink-0" />
-            <Link to={`/products/${category.slug}`} className="hover:text-blue-600 transition-colors">{t.categoryNames[category.slug] || category.name}</Link>
+            <Link to={`/products/${category.slug}`} className="hover:text-green-700 transition-colors">{t.categoryNames[category.slug] || category.name}</Link>
             <ChevronRight className="w-4 h-4 flex-shrink-0" />
             <span className="text-slate-800 font-medium">{product.name}</span>
           </nav>
@@ -65,7 +65,7 @@ export default function ProductDetailPage() {
               <div className="bg-white rounded-xl shadow-lg p-6 sticky top-24">
                 <button
                   onClick={() => navigate(`/products/${category.slug}`)}
-                  className="flex items-center gap-2 text-sm text-slate-500 hover:text-blue-600 transition-colors mb-5"
+                  className="flex items-center gap-2 text-sm text-slate-500 hover:text-green-700 transition-colors mb-5"
                 >
                   <ArrowLeft className="w-4 h-4" />
                   {t.products.backTo} {t.categoryNames[category.slug] || category.name}
@@ -80,7 +80,7 @@ export default function ProductDetailPage() {
                         to={`/products/${category.slug}/${p.slug}`}
                         className={`flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm transition-colors ${
                           p.slug === productSlug
-                            ? 'bg-blue-50 text-blue-700 font-semibold'
+                            ? 'bg-green-50 text-green-700 font-semibold'
                             : 'text-slate-600 hover:bg-slate-100'
                         }`}
                       >
@@ -201,10 +201,10 @@ export default function ProductDetailPage() {
                             />
                           </div>
                           <div className="flex-1 min-w-0">
-                            <p className="font-semibold text-slate-800 group-hover:text-blue-600 transition-colors">{p.name}</p>
+                            <p className="font-semibold text-slate-800 group-hover:text-green-700 transition-colors">{p.name}</p>
                             <p className="text-xs text-slate-500 mt-0.5 line-clamp-2">{p.description}</p>
                           </div>
-                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-blue-500 flex-shrink-0 transition-colors" />
+                          <ChevronRight className="w-4 h-4 text-slate-400 group-hover:text-green-700 flex-shrink-0 transition-colors" />
                         </Link>
                       ) : null
                     ))}
