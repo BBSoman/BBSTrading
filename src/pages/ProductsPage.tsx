@@ -65,14 +65,14 @@ export default function ProductsPage() {
           
           {/* Search Bar */}
           {searchQuery && (
-            <div className="mb-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg">
               <div className="flex items-center justify-between">
-                <p className="text-blue-800 font-medium">
+                <p className="text-green-800 font-medium">
                   {t.search.showingResults} <span className="font-bold">"{searchQuery}"</span>
                 </p>
                 <button
                   onClick={() => navigate('/products')}
-                  className="text-blue-600 hover:text-blue-800 text-sm font-medium"
+                  className="text-green-700 hover:text-green-900 text-sm font-medium"
                 >
                   {t.search.clearSearch}
                 </button>

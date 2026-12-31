@@ -142,7 +142,7 @@ export default function Header() {
                     <div className="flex items-center gap-1">
                       <button 
                         onClick={handleSearch} 
-                        className="text-blue-600 hover:text-green-700 transition-colors"
+                        className="text-green-700 hover:text-green-900 transition-colors"
                         title="Search"
                       >
                         <Search className="w-4 h-4" />

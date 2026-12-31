@@ -34,7 +34,7 @@ export default function SubProductDetailPage() {
       <Layout>
         <div className="py-20 text-center">
           <h2 className="text-2xl font-bold text-slate-700 mb-4">{t.products.gradeNotFound}</h2>
-          <Link to="/products" className="text-blue-600 hover:underline">{t.products.backToProducts}</Link>
+          <Link to="/products" className="text-green-700 hover:underline">{t.products.backToProducts}</Link>
         </div>
       </Layout>
     );

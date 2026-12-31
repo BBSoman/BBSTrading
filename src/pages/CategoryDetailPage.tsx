@@ -33,7 +33,7 @@ export default function CategoryDetailPage() {
       <Layout>
         <div className="py-20 text-center">
           <h2 className="text-2xl font-bold text-slate-700 mb-4">{t.products.categoryNotFound}</h2>
-          <Link to="/products" className="text-blue-600 hover:underline">{t.products.backToProducts}</Link>
+          <Link to="/products" className="text-green-700 hover:underline">{t.products.backToProducts}</Link>
         </div>
       </Layout>
     );
@@ -165,7 +165,7 @@ export default function CategoryDetailPage() {
                                 HS {product.hsCode}
                               </span>
                             ) : (
-                              <span className="ml-4 flex-shrink-0 text-xs font-semibold bg-blue-50 text-blue-700 px-3 py-1 rounded-full border border-blue-100">
+                              <span className="ml-4 flex-shrink-0 text-xs font-semibold bg-green-50 text-green-700 px-3 py-1 rounded-full border border-green-100">
                                 {(t.categoryNames[category.slug] || category.name).split(' ')[0]}
                               </span>
                             )}

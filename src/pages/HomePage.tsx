@@ -14,7 +14,7 @@ function BookingModal({ onClose, t }) {
       <div className="relative bg-white rounded-2xl shadow-2xl w-full max-w-md">
 
         {/* Header */}
-        <div className="bg-gradient-to-r from-[#464EB8] to-[#2B5EB8] text-white px-6 py-5 rounded-t-2xl flex items-center justify-between">
+        <div className="bg-gradient-to-r from-[#013220] to-[#024a2f] text-white px-6 py-5 rounded-t-2xl flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="bg-white/20 rounded-full p-2">
               <CalendarCheck className="w-5 h-5" />
@@ -32,8 +32,8 @@ function BookingModal({ onClose, t }) {
         {/* Body */}
         <div className="p-8 text-center">
           {/* Calendar illustration */}
-          <div className="w-20 h-20 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
-            <CalendarCheck className="w-10 h-10 text-[#464EB8]" />
+          <div className="w-20 h-20 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-6">
+            <CalendarCheck className="w-10 h-10 text-[#013220]" />
           </div>
 
           <h4 className="text-xl font-bold text-slate-900 mb-2">{t.booking.checkAvailability}</h4>
@@ -49,7 +49,7 @@ function BookingModal({ onClose, t }) {
               t.booking.step3,
             ].map((step, i) => (
               <div key={i} className="flex items-center gap-3">
-                <div className="w-6 h-6 rounded-full bg-[#464EB8] text-white text-xs font-bold flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-full bg-[#013220] text-white text-xs font-bold flex items-center justify-center shrink-0">
                   {i + 1}
                 </div>
                 <p className="text-slate-700 text-sm">{step}</p>
@@ -59,7 +59,7 @@ function BookingModal({ onClose, t }) {
 
           <button
             onClick={() => { window.open(BOOKINGS_URL, '_blank'); onClose(); }}
-            className="w-full flex items-center justify-center gap-2 bg-[#464EB8] text-white py-3.5 rounded-xl font-bold hover:bg-[#3a42a0] transition-all shadow-lg shadow-blue-200"
+            className="w-full flex items-center justify-center gap-2 bg-[#013220] text-white py-3.5 rounded-xl font-bold hover:bg-[#024a2f] transition-all shadow-lg shadow-green-200"
           >
             <ExternalLink className="w-4 h-4" />
             {t.booking.openBooking}
@@ -167,7 +167,7 @@ export default function HomePage() {
               </p>
               <div className="space-y-4">
                 <div className="flex items-start">
-                  <div className="bg-blue-600 rounded-full p-2 mr-4">
+                  <div className="bg-green-700 rounded-full p-2 mr-4">
                     <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
@@ -178,7 +178,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <div className="bg-blue-600 rounded-full p-2 mr-4">
+                  <div className="bg-green-700 rounded-full p-2 mr-4">
                     <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
@@ -189,7 +189,7 @@ export default function HomePage() {
                   </div>
                 </div>
                 <div className="flex items-start">
-                  <div className="bg-blue-600 rounded-full p-2 mr-4">
+                  <div className="bg-green-700 rounded-full p-2 mr-4">
                     <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
@@ -206,32 +206,32 @@ export default function HomePage() {
             <div className="grid grid-cols-2 gap-6">
               <div className="bg-white rounded-xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform">
                 <div className="flex justify-center mb-3">
-                  <div className="bg-blue-100 rounded-full p-3">
-                    <Ship className="w-10 h-10 text-blue-600" />
+                  <div className="bg-green-100 rounded-full p-3">
+                    <Ship className="w-10 h-10 text-green-700" />
                   </div>
                 </div>
                 <div className="text-slate-800 font-bold text-lg">{t.about.bulkCargo}</div>
               </div>
               <div className="bg-white rounded-xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform">
                 <div className="flex justify-center mb-3">
-                  <div className="bg-blue-100 rounded-full p-3">
-                    <Plane className="w-10 h-10 text-blue-600" />
+                  <div className="bg-green-100 rounded-full p-3">
+                    <Plane className="w-10 h-10 text-green-700" />
                   </div>
                 </div>
                 <div className="text-slate-800 font-bold text-lg">{t.about.air}</div>
               </div>
               <div className="bg-white rounded-xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform">
                 <div className="flex justify-center mb-3">
-                  <div className="bg-blue-100 rounded-full p-3">
-                    <Truck className="w-10 h-10 text-blue-600" />
+                  <div className="bg-green-100 rounded-full p-3">
+                    <Truck className="w-10 h-10 text-green-700" />
                   </div>
                 </div>
                 <div className="text-slate-800 font-bold text-lg">{t.about.land}</div>
               </div>
               <div className="bg-white rounded-xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform">
                 <div className="flex justify-center mb-3">
-                  <div className="bg-blue-100 rounded-full p-3">
-                    <PackageSearch className="w-10 h-10 text-blue-600" />
+                  <div className="bg-green-100 rounded-full p-3">
+                    <PackageSearch className="w-10 h-10 text-green-700" />
                   </div>
                 </div>
                 <div className="text-slate-800 font-bold text-lg">{t.about.logistics}</div>
@@ -252,8 +252,8 @@ export default function HomePage() {
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="bg-blue-600 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-8 text-center hover:shadow-xl transition-shadow">
+              <div className="bg-green-700 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                 <Mail className="w-8 h-8 text-white" />
               </div>
               <h3 className="font-bold text-slate-900 mb-2">{t.homeContact.emailUs}</h3>
@@ -261,8 +261,8 @@ export default function HomePage() {
               <p className="text-slate-700">Trading@bbst.global</p>
             </div>
 
-            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="bg-blue-600 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-8 text-center hover:shadow-xl transition-shadow">
+              <div className="bg-green-700 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                 <Phone className="w-8 h-8 text-white" />
               </div>
               <h3 className="font-bold text-slate-900 mb-2">{t.homeContact.callUs}</h3>
@@ -270,8 +270,8 @@ export default function HomePage() {
               <p className="text-slate-700">+968 71119624</p>
             </div>
 
-            <div className="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-xl p-8 text-center hover:shadow-xl transition-shadow">
-              <div className="bg-blue-600 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+            <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-xl p-8 text-center hover:shadow-xl transition-shadow">
+              <div className="bg-green-700 rounded-full p-4 w-16 h-16 mx-auto mb-4 flex items-center justify-center">
                 <MapPin className="w-8 h-8 text-white" />
               </div>
               <h3 className="font-bold text-slate-900 mb-2">{t.homeContact.visitUs}</h3>
@@ -283,7 +283,7 @@ export default function HomePage() {
           <div className="mt-12 text-center">
             <button
               onClick={() => setShowBooking(true)}
-              className="inline-flex items-center gap-2 bg-[#464EB8] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#3a42a0] transition-all shadow-lg shadow-blue-200 hover:shadow-xl hover:-translate-y-0.5 transform"
+              className="inline-flex items-center gap-2 bg-[#013220] text-white px-8 py-4 rounded-xl font-bold hover:bg-[#024a2f] transition-all shadow-lg shadow-green-200 hover:shadow-xl hover:-translate-y-0.5 transform"
             >
               <CalendarCheck className="w-5 h-5" />
               {t.booking.bookAppointment}

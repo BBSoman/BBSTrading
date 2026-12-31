@@ -30,7 +30,7 @@ export default function ProductDetailPage() {
       <Layout>
         <div className="py-20 text-center">
           <h2 className="text-2xl font-bold text-slate-700 mb-4">{t.products.notFound}</h2>
-          <Link to="/products" className="text-blue-600 hover:underline">{t.products.backToProducts}</Link>
+          <Link to="/products" className="text-green-700 hover:underline">{t.products.backToProducts}</Link>
         </div>
       </Layout>
     );
@@ -111,7 +111,7 @@ export default function ProductDetailPage() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent" />
                   <div className="absolute bottom-0 left-0 right-0 p-8">
-                    <span className="inline-block text-xs font-semibold bg-blue-500/90 text-white px-3 py-1 rounded-full mb-3 backdrop-blur-sm">
+                    <span className="inline-block text-xs font-semibold bg-[#013220]/90 text-white px-3 py-1 rounded-full mb-3 backdrop-blur-sm">
                       {t.categoryNames[category.slug] || category.name}
                     </span>
                     <h1 className="text-4xl font-bold text-white leading-tight">{product.name}</h1>
@@ -164,7 +164,7 @@ export default function ProductDetailPage() {
               ) : product.specs.length > 0 ? (
                 <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
                   <div className="flex items-center gap-3 mb-6">
-                    <div className="w-1 h-6 bg-blue-500 rounded-full" />
+                    <div className="w-1 h-6 bg-[#013220] rounded-full" />
                     <h2 className="text-xl font-bold text-slate-900">{t.products.keySpecs}</h2>
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">
