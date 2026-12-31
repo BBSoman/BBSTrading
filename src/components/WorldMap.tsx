@@ -8,7 +8,6 @@ const GEOJSON_URL = 'https://raw.githubusercontent.com/holtzy/D3-graph-gallery/m
 const HIGHLIGHTED = [
   { name: 'Oman',                  lon: 56.61, lat: 21.49, color: '#3B82F6', ring: '#93C5FD', labelDx: 14,  labelDy: -14 },
   { name: 'United Arab Emirates',  lon: 54.24, lat: 24.20, color: '#F59E0B', ring: '#FDE68A', labelDx: -78, labelDy: -16, label: 'UAE' },
-  { name: 'Netherlands',           lon: 5.59,  lat: 52.16, color: '#10B981', ring: '#6EE7B7', labelDx: 12,  labelDy: -14 },
   { name: 'India',                 lon: 83.44, lat: 24.02, color: '#EF4444', ring: '#FCA5A5', labelDx: 10,  labelDy: -14 },
   { name: 'United Kingdom',        lon: -0.12, lat: 51.51, color: '#06B6D4', ring: '#67E8F9', labelDx: -70, labelDy: -14, label: 'London' },
 ];

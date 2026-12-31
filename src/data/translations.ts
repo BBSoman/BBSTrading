@@ -60,7 +60,7 @@ const en = {
   aboutModal: {
     title: 'About Us',
     p1: 'For over three decades, Bright Business Services & Trading has been a trusted force in the trading industry, with a firmly established presence in Oman. Built on reliability, long-term partnerships, and consistent performance, we have earned our position as a dependable global supplier across multiple sectors.',
-    p2: 'Having successfully executed thousands upon thousands of transactions, our track record reflects operational excellence and enduring credibility. Present in Oman and strategically positioned across the UAE, the Netherlands, and India, our strong international network enables seamless sourcing, efficient logistics, and smooth cross-border trade.',
+    p2: 'Having successfully executed thousands upon thousands of transactions, our track record reflects operational excellence and enduring credibility. Present in Oman and strategically positioned across the UAE and India, our strong international network enables seamless sourcing, efficient logistics, and smooth cross-border trade.',
     p3: 'Our portfolio covers Fertilizers and Agricultural Inputs, Energy and Petroleum Products, Petrochemicals and Industrial Chemicals, Metals and Metallic Ores, as well as Industrial Minerals and Construction Materials.',
     p4: 'At Bright Business, experience, scale, and global connectivity come together to move markets and deliver real value.',
     yearsInBusiness: 'Years in Business',
@@ -244,7 +244,7 @@ const zh: typeof en = {
   aboutModal: {
     title: '关于我们',
     p1: '三十多年来，Bright Business Services & Trading 一直是贸易行业的可信赖力量，在阿曼拥有稳固的业务基础。凭借可靠性、长期合作伙伴关系和一贯的卓越表现，我们在多个行业赢得了全球可靠供应商的地位。',
-    p2: '成功完成了数以千计的交易，我们的业绩记录体现了卓越的运营能力和持久的信誉。我们在阿曼开展业务，并在阿联酋、荷兰和印度建立了战略布局，强大的国际网络实现了无缝采购、高效物流和顺畅的跨境贸易。',
+    p2: '成功完成了数以千计的交易，我们的业绩记录体现了卓越的运营能力和持久的信誉。我们在阿曼开展业务，并在阿联酋和印度建立了战略布局，强大的国际网络实现了无缝采购、高效物流和顺畅的跨境贸易。',
     p3: '我们的产品组合涵盖肥料和农业投入品、能源和石油产品、石化及工业化学品、金属和金属矿石，以及工业矿产和建筑材料。',
     p4: '在 Bright Business，经验、规模和全球连通性汇聚一体，推动市场发展，创造真实价值。',
     yearsInBusiness: '从业年限',
@@ -418,7 +418,7 @@ const ar: typeof en = {
   aboutModal: {
     title: 'عن الشركة',
     p1: 'على مدى أكثر من ثلاثة عقود، كانت Bright Business Services & Trading قوةً موثوقة في قطاع التجارة، مع حضور راسخ في سلطنة عُمان. مبنيةً على الموثوقية والشراكات طويلة الأمد والأداء المتسق، حققنا مكانتنا كمورد عالمي موثوق في قطاعات متعددة.',
-    p2: 'بعد إتمام آلاف المعاملات بنجاح، يعكس سجلنا الحافل التميز التشغيلي والمصداقية الدائمة. نحن حاضرون في عُمان ومتمركزون استراتيجياً في الإمارات وهولندا والهند، مما يتيح لشبكتنا الدولية القوية تحقيق توريد سلس ولوجستيات فعّالة وتجارة عابرة للحدود.',
+    p2: 'بعد إتمام آلاف المعاملات بنجاح، يعكس سجلنا الحافل التميز التشغيلي والمصداقية الدائمة. نحن حاضرون في عُمان ومتمركزون استراتيجياً في الإمارات والهند، مما يتيح لشبكتنا الدولية القوية تحقيق توريد سلس ولوجستيات فعّالة وتجارة عابرة للحدود.',
     p3: 'تغطي محفظتنا الأسمدة والمدخلات الزراعية، ومنتجات الطاقة والبترول، والبتروكيماويات والكيماويات الصناعية، والمعادن وخامات المعادن، فضلاً عن المعادن الصناعية ومواد البناء.',
     p4: 'في Bright Business، تتحد الخبرة والحجم والترابط العالمي لتحريك الأسواق وتقديم قيمة حقيقية.',
     yearsInBusiness: 'سنوات في العمل',

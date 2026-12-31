@@ -44,7 +44,7 @@ export default function ContactPage() {
     {
       icon: MapPin,
       label: ci.locationsLabel,
-      values: ['Oman', 'UAE', 'London', 'Netherlands', 'India'],
+      values: ['Oman', 'UAE', 'London', 'India'],
       sub: '',
     },
   ];
